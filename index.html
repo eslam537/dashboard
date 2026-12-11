@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="1" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم · إسلام جاد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html[data-theme="1"]{--h:174;--h2:6}
+html[data-theme="2"]{--h:222;--h2:190}
+html[data-theme="3"]{--h:262;--h2:330}
+html[data-theme="4"]{--h:158;--h2:42}
+html[data-theme="5"]{--h:22;--h2:348}
+html[data-mode="dark"]{--bg-l:11%;--surf-l:16%;--surf2-l:21%;--text-l:96%;--muted-l:64%;--bd-l:25%;--acc-l:56%;--glow:.35;--shadow:0 18px 40px -24px rgba(0,0,0,.75)}
+html[data-mode="light"]{--bg-l:96%;--surf-l:100%;--surf2-l:95%;--text-l:14%;--muted-l:44%;--bd-l:88%;--acc-l:46%;--glow:.12;--shadow:0 18px 40px -26px rgba(20,30,60,.35)}
+:root{
+  --bg:hsl(var(--h) 16% var(--bg-l));
+  --surface:hsl(var(--h) 18% var(--surf-l));
+  --surface-2:hsl(var(--h) 16% var(--surf2-l));
+  --text:hsl(var(--h) 14% var(--text-l));
+  --muted:hsl(var(--h) 10% var(--muted-l));
+  --border:hsl(var(--h) 14% var(--bd-l));
+  --accent:hsl(var(--h) 68% var(--acc-l));
+  --accent-2:hsl(var(--h2) 76% 58%);
+  --accent-soft:hsl(var(--h) 68% var(--acc-l) / .14);
+  --accent-2-soft:hsl(var(--h2) 76% 58% / .16);
+  --radius:18px;
+}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+
+/* ============ sidebar ============ */
+.sidebar{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+  padding:22px 16px 18px;background:var(--surface);
+  border-inline-end:1px solid var(--border);z-index:40;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 6px 22px}
+.logo{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;font-weight:800;font-size:17px;
+  box-shadow:0 8px 22px -8px hsl(var(--h) 68% var(--acc-l) / .7);
+}
+.logo svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round}
+.avatar svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round}
+.brand b{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
+.brand span{font-size:11.5px;color:var(--muted);font-weight:600}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;
+  color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;
+  transition:background .18s,color .18s;
+}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a.active{background:var(--accent-soft);color:var(--accent)}
+.nav a svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-title{font-size:11px;font-weight:700;color:var(--muted);opacity:.75;padding:18px 12px 8px;letter-spacing:.3px}
+
+/* theme picker */
+.themes{margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.themes p{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.swatches{display:flex;gap:8px}
+.sw{
+  width:30px;height:30px;border-radius:10px;border:2px solid transparent;cursor:pointer;
+  position:relative;transition:transform .15s,border-color .15s;padding:0;
+}
+.sw:hover{transform:translateY(-2px)}
+.sw[aria-pressed="true"]{border-color:var(--text);transform:translateY(-2px)}
+.sw::after{
+  content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);font-family:system-ui
+}
+.sw-1{background:linear-gradient(135deg,hsl(174 68% 45%),hsl(6 76% 58%))}
+.sw-2{background:linear-gradient(135deg,hsl(222 68% 50%),hsl(190 76% 58%))}
+.sw-3{background:linear-gradient(135deg,hsl(262 68% 52%),hsl(330 76% 58%))}
+.sw-4{background:linear-gradient(135deg,hsl(158 68% 42%),hsl(42 76% 58%))}
+.sw-5{background:linear-gradient(135deg,hsl(22 68% 48%),hsl(348 76% 58%))}
+.mode{
+  margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:9px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.mode:hover{border-color:var(--accent);color:var(--accent)}
+.mode svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+/* ============ main ============ */
+.main{padding:22px 28px 40px;min-width:0}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.menu-btn{display:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.topbar h1{font-size:19px;font-weight:800}
+.topbar h1 small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.search{
+  display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--border);min-width:210px;
+}
+.search svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.9;stroke-linecap:round}
+.search input{border:0;background:none;outline:none;color:var(--text);font-family:inherit;font-size:13px;width:100%}
+.search input::placeholder{color:var(--muted)}
+.bell{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);color:var(--muted);cursor:pointer;position:relative}
+.bell svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell i{position:absolute;top:9px;inset-inline-end:10px;width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 3px var(--surface)}
+.avatar{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+}
+
+/* ============ welcome ============ */
+.welcome{
+  position:relative;overflow:hidden;border-radius:22px;padding:26px 28px;margin-bottom:18px;
+  background:linear-gradient(120deg,hsl(var(--h) 62% calc(var(--acc-l) - 8%)),hsl(var(--h2) 72% 55%));
+  color:#fff;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  box-shadow:0 22px 50px -30px hsl(var(--h) 70% 45% / .9);
+}
+.welcome::before,.welcome::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13)}
+.welcome::before{width:230px;height:230px;top:-120px;inset-inline-start:-40px}
+.welcome::after{width:160px;height:160px;bottom:-90px;inset-inline-end:60px;background:rgba(255,255,255,.09)}
+.welcome > *{position:relative;z-index:1}
+.welcome .hi{font-size:13px;font-weight:600;opacity:.9}
+.welcome h2{font-size:23px;font-weight:800;margin:4px 0 6px}
+.welcome p{font-size:13px;opacity:.9;max-width:430px;line-height:1.7}
+.welcome .cta{
+  margin-inline-start:auto;background:#fff;color:hsl(var(--h) 60% 30%);border:0;cursor:pointer;
+  padding:11px 20px;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;
+  box-shadow:0 12px 24px -14px rgba(0,0,0,.5);
+}
+.welcome .cta:hover{transform:translateY(-1px)}
+
+/* ============ cards ============ */
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:17px 18px;box-shadow:var(--shadow);
+}
+.kpi .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kpi .label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.kpi .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.kpi .ico svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kpi .ico.alt{background:var(--accent-2-soft);color:var(--accent-2)}
+.kpi .val{font-size:25px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+.kpi .val span{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:4px}
+.kpi .foot{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.chip{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;
+  font-size:11px;font-weight:700;background:var(--accent-soft);color:var(--accent);
+}
+.chip.down{background:var(--accent-2-soft);color:var(--accent-2)}
+
+/* ============ charts ============ */
+.charts{grid-template-columns:1.65fr 1fr;margin-bottom:16px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.card-head h3{font-size:14.5px;font-weight:800}
+.card-head p{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+.legend{display:flex;gap:12px;font-size:11px;font-weight:700;color:var(--muted);flex-wrap:wrap}
+.legend i{width:8px;height:8px;border-radius:3px;display:inline-block;margin-inline-end:5px}
+.chart-box{width:100%;height:230px;margin-top:10px}
+.chart-box svg{width:100%;height:100%;overflow:visible}
+.axis{font-size:10px;fill:var(--muted);font-family:inherit;font-weight:600}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px}
+.donut-legend{display:flex;flex-direction:column;gap:9px;width:100%;margin-top:10px}
+.donut-legend div{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted)}
+.donut-legend b{margin-inline-start:auto;color:var(--text);font-weight:800;font-size:12.5px}
+.donut-legend i{width:9px;height:9px;border-radius:3px}
+
+/* ============ table ============ */
+.table-card{padding:17px 18px 8px}
+.tbl{width:100%;border-collapse:collapse;margin-top:8px}
+.tbl th{
+  text-align:right;font-size:11.5px;font-weight:700;color:var(--muted);
+  padding:10px 8px;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+.tbl td{padding:12px 8px;font-size:12.5px;font-weight:600;border-bottom:1px solid var(--border)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.who{display:flex;align-items:center;gap:9px}
+.who .ini{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--accent-soft);color:var(--accent);flex:none}
+.status{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;white-space:nowrap}
+.status.ok{background:hsl(150 60% 45% / .16);color:hsl(150 70% 42%)}
+.status.wait{background:hsl(40 85% 52% / .18);color:hsl(35 80% 45%)}
+.status.no{background:hsl(0 70% 55% / .16);color:hsl(0 65% 52%)}
+.money{font-variant-numeric:tabular-nums;font-weight:800}
+
+/* ============ footer note ============ */
+.note{
+  margin-top:16px;padding:12px 16px;border-radius:14px;border:1px dashed var(--border);
+  font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.7;background:var(--surface-2);
+}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charts{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;inset-inline-start:0;top:0;width:266px;transform:translateX(105%);transition:transform .25s ease}
+  .sidebar.open{transform:none}
+  .menu-btn{display:grid}
+  .main{padding:16px 14px 34px}
+  .search{display:none}
+  .welcome{padding:20px}
+  .welcome h2{font-size:19px}
+  .welcome .cta{margin-inline-start:0;width:100%}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+  .kpis{grid-template-columns:1fr 1fr;gap:12px}
+  .kpi .val{font-size:21px}
+}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
+.backdrop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= sidebar ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M5.5 20V12"/><path d="M12 20V5.5"/><path d="M18.5 20v-5"/></svg>
+      </div>
+      <div>
+        <b>إسلام جاد</b>
+        <span>لوحة التحكم</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="active">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        نظرة عامة
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        المشاريع
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+        المهام
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+        التقارير
+      </a>
+
+      <div class="nav-title">الحساب</div>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        الملف الشخصي
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.6l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+        الإعدادات
+      </a>
+    </nav>
+
+    <div class="themes">
+      <p>الألوان — اختار رقم</p>
+      <div class="swatches">
+        <button class="sw sw-1" data-n="1" data-theme="1" aria-pressed="true" aria-label="ثيم 1"></button>
+        <button class="sw sw-2" data-n="2" data-theme="2" aria-pressed="false" aria-label="ثيم 2"></button>
+        <button class="sw sw-3" data-n="3" data-theme="3" aria-pressed="false" aria-label="ثيم 3"></button>
+        <button class="sw sw-4" data-n="4" data-theme="4" aria-pressed="false" aria-label="ثيم 4"></button>
+        <button class="sw sw-5" data-n="5" data-theme="5" aria-pressed="false" aria-label="ثيم 5"></button>
+      </div>
+      <button class="mode" id="modeBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <span id="modeTxt">الوضع الفاتح</span>
+      </button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ================= main ================= -->
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h1>نظرة عامة<small id="today">—</small></h1>
+      <div class="top-actions">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="text" placeholder="ابحث عن أي حاجة…">
+        </div>
+        <button class="bell" aria-label="التنبيهات">
+          <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+          <i></i>
+        </button>
+        <div class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></div>
+      </div>
+    </div>
+
+    <!-- welcome -->
+    <section class="welcome">
+      <div>
+        <div class="hi">أهلاً بيك تاني</div>
+        <h2>مساء الخير يا إسلام</h2>
+        <p>دي أول نسخة من لوحة التحكم — نفس شكل الفيديو اللي بعتّه. جرّب الألوان من تحت في القايمة على الشمال، وكل حاجة هنا بيانات تجريبية تتغيّر بسهولة.</p>
+      </div>
+      <button class="cta">تقرير الشهر</button>
+    </section>
+
+    <!-- kpis -->
+    <section class="grid kpis">
+      <div class="card kpi">
+        <div class="head">
+          <span class="label">الزيارات</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
+        </div>
+        <div class="val">12,480</div>
+        <div class="foot"><span class="chip">▲ 12.5%</span> عن الشهر اللي فات</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="head">
+          <span class="label">الطلبات</span>
+          <span class="ico alt"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.7 8.5a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.6L5.4 4H2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg></span>
+        </div>
+        <div class="val">1,284</div>
+        <div class="foot"><span class="chip">▲ 8.2%</span> عن الشهر اللي فات</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="head">
+          <span class="label">الإيرادات</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9.2 9.5 12 9.5s5 1.1 5 3-2.2 3-5 3-5 1.1-5 3 2.2 3 5 3 5-1.1 5-3"/></svg></span>
+        </div>
+        <div class="val">46,900 <span>ج.م</span></div>
+        <div class="foot"><span class="chip">▲ 3.1%</span> عن الشهر اللي فات</div>
+      </div>
+
+      <div class="card kpi">
+        <div class="head">
+          <span class="label">عملاء جدد</span>
+          <span class="ico alt"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M18 8v6M15 11h6"/></svg></span>
+        </div>
+        <div class="val">320</div>
+        <div class="foot"><span class="chip down">▼ 1.4%</span> عن الشهر اللي فات</div>
+      </div>
+    </section>
+
+    <!-- charts -->
+    <section class="grid charts">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>الإيرادات آخر ٧ أيام</h3>
+            <p>بالجنيه المصري · بيانات تجريبية</p>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>الأسبوع ده</span>
+            <span><i style="background:var(--accent-2)"></i>الأسبوع اللي فات</span>
+          </div>
+        </div>
+        <div class="chart-box" id="lineChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>الطلبات حسب النوع</h3>
+            <p>إجمالي ١,٢٨٤ طلب</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <div class="chart-box" id="donutChart" style="height:190px"></div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- table -->
+    <section class="card table-card">
+      <div class="card-head">
+        <div>
+          <h3>آخر العمليات</h3>
+          <p>آخر ٥ عمليات مسجّلة</p>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>العميل</th>
+            <th>النوع</th>
+            <th>التاريخ</th>
+            <th>الحالة</th>
+            <th>المبلغ</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <div class="note">
+      كل الأرقام والأسماء هنا تجريبية عشان تشوف الشكل بس. قولّي تحب اللوحة تعرض إيه بالظبط (مشروعك، مهامك، مبيعات المطعم، حاجة تانية) وأنا أظبّطها على بياناتك الحقيقية.
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+
+  /* ---------- storage (safe if the browser blocks it) ---------- */
+  var LS = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+
+  /* ---------- theme + mode ---------- */
+  var savedTheme = LS.get('dash-theme');
+  var savedMode  = LS.get('dash-mode');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  if (savedMode)  root.setAttribute('data-mode', savedMode);
+
+  var swatches = document.querySelectorAll('.sw');
+  function paintSwatches(){
+    var cur = root.getAttribute('data-theme');
+    swatches.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.theme === cur ? 'true' : 'false'); });
+  }
+  swatches.forEach(function(b){
+    b.addEventListener('click', function(){
+      root.setAttribute('data-theme', b.dataset.theme);
+      LS.set('dash-theme', b.dataset.theme);
+      paintSwatches();
+      drawAll();
+    });
+  });
+  paintSwatches();
+
+  var modeBtn = document.getElementById('modeBtn');
+  var modeTxt = document.getElementById('modeTxt');
+  function paintMode(){
+    var dark = root.getAttribute('data-mode') === 'dark';
+    modeTxt.textContent = dark ? 'الوضع الفاتح' : 'الوضع الغامق';
+  }
+  modeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-mode', next);
+    LS.set('dash-mode', next);
+    paintMode();
+    drawAll();
+  });
+  paintMode();
+
+  /* ---------- mobile sidebar ---------- */
+  var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('backdrop');
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    sidebar.classList.add('open'); backdrop.classList.add('show');
+  });
+  backdrop.addEventListener('click', function(){
+    sidebar.classList.remove('open'); backdrop.classList.remove('show');
+  });
+
+  /* ---------- date ---------- */
+  try {
+    var d = new Date();
+    document.getElementById('today').textContent =
+      new Intl.DateTimeFormat('ar-EG-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(d);
+  } catch(e) {
+    document.getElementById('today').textContent = new Date().toDateString();
+  }
+
+  /* ---------- helpers ---------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs){
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function smoothPath(pts){
+    var d = 'M' + pts[0][0] + ',' + pts[0][1];
+    for (var i = 0; i < pts.length - 1; i++){
+      var p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+      var c1x = p1[0] + (p2[0]-p0[0])/6, c1y = p1[1] + (p2[1]-p0[1])/6;
+      var c2x = p2[0] - (p3[0]-p1[0])/6, c2y = p2[1] - (p3[1]-p1[1])/6;
+      d += ' C' + c1x + ',' + c1y + ' ' + c2x + ',' + c2y + ' ' + p2[0] + ',' + p2[1];
+    }
+    return d;
+  }
+  function fmt(n){ return n.toLocaleString('en-US'); }
+
+  /* ---------- line chart ---------- */
+  var W = 640, H = 230, PL = 42, PR = 8, PT = 14, PB = 26;
+  var labels = ['السبت','الأحد','الاتنين','الثلاثا','الأربع','الجمعة','السبت'];
+  var thisWeek = [4200, 6100, 5400, 8200, 7100, 9600, 8900];
+  var lastWeek = [3100, 4800, 4900, 6000, 6400, 7200, 6800];
+  var maxV = 10000;
+
+  function xAt(i){ return PL + i * (W - PL - PR) / (labels.length - 1); }
+  function yAt(v){ return PT + (1 - v / maxV) * (H - PT - PB); }
+
+  function drawLine(){
+    var box = document.getElementById('lineChart');
+    box.innerHTML = '';
+    var svg = el('svg', {viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none'});
+
+    var defs = el('defs', {});
+    var grad = el('linearGradient', {id:'areaGrad', x1:'0', y1:'0', x2:'0', y2:'1'});
+    grad.appendChild(el('stop', {offset:'0%', 'stop-color':'var(--accent)', 'stop-opacity':'.34'}));
+    grad.appendChild(el('stop', {offset:'100%', 'stop-color':'var(--accent)', 'stop-opacity':'0'}));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    for (var g = 0; g <= 4; g++){
+      var v = maxV * g / 4, y = yAt(v);
+      svg.appendChild(el('line', {x1:PL, y1:y, x2:W-PR, y2:y, stroke:'var(--border)', 'stroke-width':'1', 'stroke-dasharray': g===0 ? '0' : '4 5'}));
+      var t = el('text', {x:PL-10, y:y+4, 'text-anchor':'end', class:'axis'});
+      t.textContent = g === 0 ? '0' : (v/1000) + 'k';
+      svg.appendChild(t);
+    }
+
+    var pA = thisWeek.map(function(v,i){ return [xAt(i), yAt(v)]; });
+    var pB = lastWeek.map(function(v,i){ return [xAt(i), yAt(v)]; });
+
+    var area = smoothPath(pA) + ' L' + pA[pA.length-1][0] + ',' + (H-PB) + ' L' + pA[0][0] + ',' + (H-PB) + ' Z';
+    svg.appendChild(el('path', {d:area, fill:'url(#areaGrad)'}));
+    svg.appendChild(el('path', {d:smoothPath(pB), fill:'none', stroke:'var(--accent-2)', 'stroke-width':'2.2', 'stroke-dasharray':'6 6', 'stroke-linecap':'round', opacity:'.85'}));
+    svg.appendChild(el('path', {d:smoothPath(pA), fill:'none', stroke:'var(--accent)', 'stroke-width':'2.8', 'stroke-linecap':'round'}));
+
+    pA.forEach(function(p, i){
+      svg.appendChild(el('circle', {cx:p[0], cy:p[1], r:'3.6', fill:'var(--surface)', stroke:'var(--accent)', 'stroke-width':'2.4'}));
+    });
+
+    labels.forEach(function(l, i){
+      var t = el('text', {x:xAt(i), y:H-6, 'text-anchor':'middle', class:'axis'});
+      t.textContent = l;
+      svg.appendChild(t);
+    });
+
+    box.appendChild(svg);
+  }
+
+  /* ---------- donut ---------- */
+  var parts = [
+    {name:'توصيل',   val:46, color:'var(--accent)'},
+    {name:'محلي',    val:27, color:'var(--accent-2)'},
+    {name:'تيك أواي', val:18, color:'hsl(var(--h) 45% 62%)'},
+    {name:'أونلاين', val:9,  color:'hsl(var(--h2) 45% 68%)'}
+  ];
+
+  function drawDonut(){
+    var box = document.getElementById('donutChart');
+    var legend = document.getElementById('donutLegend');
+    box.innerHTML = ''; legend.innerHTML = '';
+
+    var S = 190, c = S/2, r = 68, sw = 22;
+    var circ = 2 * Math.PI * r;
+    var svg = el('svg', {viewBox:'0 0 ' + S + ' ' + S});
+    svg.appendChild(el('circle', {cx:c, cy:c, r:r, fill:'none', stroke:'var(--surface-2)', 'stroke-width':sw}));
+
+    var offset = 0;
+    parts.forEach(function(p){
+      var len = circ * p.val / 100;
+      var seg = el('circle', {
+        cx:c, cy:c, r:r, fill:'none', stroke:p.color, 'stroke-width':sw,
+        'stroke-dasharray': len + ' ' + (circ - len),
+        'stroke-dashoffset': -offset,
+        transform: 'rotate(-90 ' + c + ' ' + c + ')',
+        'stroke-linecap':'butt'
+      });
+      svg.appendChild(seg);
+      offset += len;
+    });
+
+    var big = el('text', {x:c, y:c-2, 'text-anchor':'middle', fill:'var(--text)', 'font-size':'24', 'font-weight':'800', 'font-family':'inherit'});
+    big.textContent = '1,284';
+    svg.appendChild(big);
+    var small = el('text', {x:c, y:c+18, 'text-anchor':'middle', fill:'var(--muted)', 'font-size':'11', 'font-weight':'600', 'font-family':'inherit'});
+    small.textContent = 'طلب';
+    svg.appendChild(small);
+
+    box.appendChild(svg);
+
+    parts.forEach(function(p){
+      var row = document.createElement('div');
+      row.innerHTML = '<i style="background:' + p.color + '"></i>' + p.name + '<b>' + p.val + '%</b>';
+      legend.appendChild(row);
+    });
+  }
+
+  /* ---------- table ---------- */
+  var rows = [
+    {name:'أحمد محمود',  ini:'أح', type:'توصيل',   date:'10 ديسمبر', status:'ok',   st:'مكتمل',  amount:'850'},
+    {name:'منى سعيد',    ini:'من', type:'محلي',     date:'10 ديسمبر', status:'wait', st:'قيد التحضير', amount:'1,240'},
+    {name:'كريم فتحي',   ini:'كر', type:'تيك أواي', date:'9 ديسمبر',  status:'ok',   st:'مكتمل',  amount:'420'},
+    {name:'سارة علي',    ini:'سا', type:'أونلاين',  date:'9 ديسمبر',  status:'no',   st:'ملغي',   amount:'0'},
+    {name:'يوسف حسن',    ini:'يو', type:'توصيل',    date:'9 ديسمبر',  status:'ok',   st:'مكتمل',  amount:'675'}
+  ];
+
+  function drawRows(){
+    var body = document.getElementById('rows');
+    body.innerHTML = '';
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><div class="who"><span class="ini">' + r.ini + '</span>' + r.name + '</div></td>' +
+        '<td>' + r.type + '</td>' +
+        '<td>' + r.date + '</td>' +
+        '<td><span class="status ' + r.status + '">' + r.st + '</span></td>' +
+        '<td class="money">' + (r.amount === '0' ? '—' : r.amount + ' ج.م') + '</td>';
+      body.appendChild(tr);
+    });
+  }
+
+  function drawAll(){ drawLine(); drawDonut(); }
+  drawAll();
+  drawRows();
+})();
+</script>
+</body>
+</html>
