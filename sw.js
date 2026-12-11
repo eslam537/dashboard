@@ -1,7 +1,7 @@
 /* لوحة التحكم — service worker
    بيخلي الموقع يشتغل ويتثبت كتطبيق. أي تعديل في index.html بيظهر على طول عشان بيقرأ من الشبكة الأول. */
 var CACHE = 'dash-v1';
-var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-mask.png'];
+var SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
