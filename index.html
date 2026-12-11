@@ -4,446 +4,504 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة التحكم · إسلام جاد</title>
-<meta name="description" content="كل مشاريع إسلام جاد في صفحة واحدة">
+<meta name="description" content="لوحة تحكم فيها كل مشاريع إسلام جاد">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --brand:#14B8A6; --brand-d:#0F766E; --accent:#FB7185; --ink:#0F3D3E;
-  --bg:#F0FDFA; --card:#FFFFFF; --line:#D7EAE7; --mut:#5B7B79;
-  --side:#0F3D3E; --side-t:#E8FFFB; --side-m:#8FC4BE;
-  --ok:#10B981; --warn:#F59E0B;
-  --sh:0 8px 24px rgba(15,61,62,.07);
-  --r:16px;
+  --brand:#14B8A6; --brand-d:#0F766E; --accent:#FB7185;
+  --ink:#1D2B3A; --ink2:#5A6B7B; --mut:#8A9AA8;
+  --page:#F7F8FC; --card:#FFFFFF; --line:#E8EBF2;
+  --rail:#16233C; --rail-t:#C9D3E6; --rail-on:#FFFFFF;
+  --ok:#10B981; --okbg:#E9FBF3; --warn:#F59E0B; --bad:#F43F5E;
+  --sh:0 10px 30px rgba(23,38,66,.06), 0 2px 6px rgba(23,38,66,.04);
+  --r:20px;
 }
-html[data-theme="2"]{--brand:#2563EB;--brand-d:#1D4ED8;--accent:#22D3EE;--ink:#0B2545;--bg:#F2F7FF;--card:#fff;--line:#D8E4F5;--mut:#5A7290;--side:#0B2545;--side-t:#EAF3FF;--side-m:#9DB6D6}
-html[data-theme="3"]{--brand:#7C3AED;--brand-d:#6D28D9;--accent:#EC4899;--ink:#2B1055;--bg:#F8F4FF;--card:#fff;--line:#E4DAF7;--mut:#6E5E8C;--side:#2B1055;--side-t:#F4EEFF;--side-m:#B4A3D6}
-html[data-theme="4"]{--brand:#059669;--brand-d:#047857;--accent:#F59E0B;--ink:#0B3B2E;--bg:#F0FBF6;--card:#fff;--line:#D3EDE2;--mut:#54786B;--side:#0B3B2E;--side-t:#E9FFF6;--side-m:#94C7B5}
-html[data-theme="5"]{--brand:#F97316;--brand-d:#EA580C;--accent:#EF4444;--ink:#431407;--bg:#FFF7F2;--card:#fff;--line:#F7DFD0;--mut:#8A6A57;--side:#431407;--side-t:#FFF3EA;--side-m:#D6A98E}
+html[data-theme="2"]{--brand:#2563EB;--brand-d:#1D4ED8;--accent:#22D3EE;--rail:#122A4D}
+html[data-theme="3"]{--brand:#7C3AED;--brand-d:#6D28D9;--accent:#EC4899;--rail:#241448}
+html[data-theme="4"]{--brand:#059669;--brand-d:#047857;--accent:#F59E0B;--rail:#0E2E27}
+html[data-theme="5"]{--brand:#F97316;--brand-d:#EA580C;--accent:#EF4444;--rail:#3A1A0C}
 html.dark{
-  --bg:#0A1420; --card:#111E2E; --line:#1E3145; --mut:#8FA9BE; --ink:#E6F3F5;
-  --side:#08111C; --side-t:#E6F3F5; --side-m:#7E97AC;
-  --sh:0 8px 24px rgba(0,0,0,.35);
+  --ink:#E8EEF7; --ink2:#A9B8CB; --mut:#7E90A6;
+  --page:#0B1220; --card:#121C2C; --line:#1F2C40;
+  --rail:#070E18; --rail-t:#9FB0C8; --rail-on:#FFFFFF;
+  --okbg:rgba(16,185,129,.14);
+  --sh:0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
   font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
-  background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
-  transition:background .25s,color .25s;
+  color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1000px 620px at 10% -10%, color-mix(in srgb,var(--brand) 20%,transparent), transparent 72%),
+    radial-gradient(900px 600px at 90% -4%, color-mix(in srgb,var(--accent) 15%,transparent), transparent 74%),
+    radial-gradient(800px 560px at 55% 108%, color-mix(in srgb,var(--brand) 12%,transparent), transparent 72%);
+  background-attachment:fixed;
+  transition:background-color .25s,color .25s;
 }
+html.dark body{background-image:
+    radial-gradient(900px 520px at 12% -8%, color-mix(in srgb,var(--brand) 20%,transparent), transparent 70%),
+    radial-gradient(800px 520px at 88% 0%, color-mix(in srgb,var(--accent) 14%,transparent), transparent 72%);}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.app{display:flex;min-height:100vh}
-/* ===== sidebar ===== */
-.side{
-  width:260px;flex:0 0 260px;background:var(--side);color:var(--side-t);
-  padding:22px 18px;display:flex;flex-direction:column;gap:26px;
-  position:sticky;top:0;height:100vh;z-index:40;
+input{font-family:inherit}
+/* ================= floating rail ================= */
+.rail{
+  position:fixed;top:14px;bottom:14px;right:14px;width:58px;z-index:50;
+  background:var(--rail);border-radius:29px;display:flex;flex-direction:column;align-items:center;
+  padding:10px 0;gap:4px;box-shadow:0 18px 40px rgba(10,20,40,.28);
 }
-.brand{display:flex;align-items:center;gap:12px}
-.mark svg{width:22px;height:22px}
-.mark{
-  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;
-  font-weight:800;font-size:20px;flex:0 0 44px;box-shadow:0 6px 16px rgba(0,0,0,.25)
+.rail .add{
+  width:38px;height:38px;border-radius:50%;background:var(--rail-on);color:var(--rail);
+  display:grid;place-items:center;margin-bottom:8px;flex:0 0 38px
 }
-.brand b{display:block;font-size:16px;line-height:1.2}
-.brand span{display:block;font-size:12px;color:var(--side-m);margin-top:2px}
-.nav{display:flex;flex-direction:column;gap:4px}
-.nav a{
-  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;
-  color:var(--side-m);font-size:14.5px;font-weight:600;transition:.18s
+.rail .add svg{width:18px;height:18px}
+.rail a{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--rail-t);
+  position:relative;transition:.16s
 }
-.nav a:hover{background:rgba(255,255,255,.06);color:var(--side-t)}
-.nav a.on{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.nav svg{width:18px;height:18px;flex:0 0 18px;opacity:.95}
-.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:14px}
-.pal-t{font-size:12px;color:var(--side-m);display:block;margin-bottom:8px}
-.swatches{display:flex;gap:8px}
-.sw{
-  width:36px;height:36px;border-radius:11px;border:2px solid transparent;
-  display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;
-  position:relative;transition:.18s
+.rail a svg{width:19px;height:19px}
+.rail a:hover{background:rgba(255,255,255,.10);color:#fff}
+.rail a.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.rail a[data-nav]::after{
+  content:attr(data-nav);position:absolute;top:50%;left:-9px;transform:translate(-100%,-50%) scale(.96);
+  background:#0B1220;color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:9px;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:.14s;box-shadow:0 8px 20px rgba(10,20,40,.25)
 }
-.sw.on{border-color:#fff;transform:translateY(-2px)}
-.sw:hover{transform:translateY(-2px)}
+.rail a[data-nav]:hover::after{opacity:1;transform:translate(-100%,-50%) scale(1)}
+@media(max-width:860px){.rail a[data-nav]::after{display:none}}
+.rail a .bd{position:absolute;top:5px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1.5px solid var(--rail)}
+.rail .grow{flex:1}
+.rail .sep{width:20px;height:1px;background:rgba(255,255,255,.14);margin:6px 0}
+.rail .av{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--accent));flex:0 0 34px;margin-top:6px
+}
+.rail .dots{display:flex;flex-direction:column;gap:4px;align-items:center;color:var(--rail-t);opacity:.6}
+.rail .dots i{width:3px;height:3px;border-radius:50%;background:currentColor;display:block}
+/* ================= layout ================= */
+.wrap{margin-inline-start:86px;margin-inline-end:0;padding:14px 24px 40px;max-width:1560px}
+/* ================= topbar ================= */
+.top{display:flex;align-items:center;gap:10px;padding:6px 0 24px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:4px 14px;box-shadow:0 2px 10px rgba(23,38,66,.05)}
+.crumb .brand{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.crumb .slash{color:var(--mut);font-weight:400}
+.crumb .tab{font-size:12.5px;font-weight:800;padding:0}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;background:var(--rail);color:#fff;
+  border-radius:20px;padding:5px 12px;font-size:11.5px;font-weight:600
+}
+.chip i{width:6px;height:6px;border-radius:50%;background:#34D399;display:block;box-shadow:0 0 0 3px rgba(52,211,153,.22)}
+.top .sp{flex:1}
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:8px 14px;min-width:250px;box-shadow:0 2px 10px rgba(23,38,66,.04)
+}
+.search svg{width:16px;height:16px;color:var(--mut);flex:0 0 16px}
+.search input{border:0;outline:0;background:none;font-size:13px;width:100%;color:var(--ink)}
+.search input::placeholder{color:var(--mut)}
+.search .kbd{font-size:10.5px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 5px;white-space:nowrap}
+.iconbtn{
+  width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;position:relative;box-shadow:0 2px 10px rgba(23,38,66,.04)
+}
+.iconbtn svg{width:17px;height:17px;color:var(--ink2)}
+.iconbtn .bd{position:absolute;top:7px;left:8px;width:7px;height:7px;border-radius:50%;background:var(--bad);border:1.5px solid var(--card)}
+.who{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:4px 6px 4px 12px;box-shadow:0 2px 10px rgba(23,38,66,.04)}
+.who .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--brand),var(--accent))}
+.who b{display:block;font-size:12.5px;line-height:1.2}
+.who span{display:block;font-size:10.5px;color:var(--mut)}
+.who svg{width:14px;height:14px;color:var(--mut)}
+/* ================= page head ================= */
+.head{margin:0 0 20px}
+.head h1{margin:0;font-size:37px;font-weight:600;letter-spacing:-1.1px;line-height:1.3}
+.head h1 em{font-style:normal;color:var(--brand-d);font-weight:500}
+html.dark .head h1 em{color:var(--brand)}
+.head p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+/* ================= kpis ================= */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;
+  box-shadow:var(--sh);transition:transform .18s,box-shadow .18s
+}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(23,38,66,.10)}
+.kpi .h{display:flex;align-items:center;gap:9px;color:var(--ink2);font-size:12.5px;font-weight:600}
+.kpi .ic{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:0 0 30px;
+  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-d)
+}
+html.dark .kpi .ic{background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--brand)}
+.kpi .ic svg{width:15px;height:15px}
+.kpi .v{font-size:29px;font-weight:800;letter-spacing:-1px;margin:10px 0 2px;line-height:1}
+.kpi .s{font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.kpi .s .up{color:var(--ok);font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.kpi .s svg{width:11px;height:11px}
+/* ================= projects grid ================= */
+.sect-h{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.sect-h h2{margin:0;font-size:16.5px;font-weight:700}
+.sect-h .n{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--card);border:1px solid var(--line);padding:2px 9px;border-radius:20px}
+.sect-h .sp{flex:1}
+.sect-h .lnk{font-size:12px;font-weight:700;color:var(--brand-d);display:inline-flex;align-items:center;gap:4px}
+html.dark .sect-h .lnk{color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.pc{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px;transition:transform .18s,box-shadow .18s
+}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(23,38,66,.12)}
+.pc-h{display:flex;align-items:center;gap:11px}
+.pc-ic{
+  width:38px;height:38px;border-radius:12px;flex:0 0 38px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-d)
+}
+html.dark .pc-ic{background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--brand)}
+.pc-ic svg{width:19px;height:19px}
+.pc-h .t{flex:1;min-width:0}
+.pc-h b{display:block;font-size:14.5px}
+.pc-h .t>span{display:block;font-size:11px;color:var(--mut);margin-top:2px;direction:ltr;text-align:right}
+.pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px;background:var(--okbg);color:#047857;white-space:nowrap}
+html.dark .pill{color:#6EE7B7}
+.pc-mid{display:flex;align-items:center;gap:16px}
+.donut{position:relative;width:94px;height:94px;flex:0 0 94px}
+.donut svg{transform:rotate(-90deg)}
+.donut .val{position:absolute;inset:0;display:grid;place-items:center;align-content:center;font-size:14px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+.donut .val small{display:block;font-size:8.5px;font-weight:600;color:var(--mut);text-align:center;margin-top:1px}
+.pc-stats{flex:1;display:flex;flex-direction:column;gap:7px;font-size:11.5px}
+.pc-stats div{display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
+.pc-stats b{color:var(--ink);font-weight:700}
+.pc-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--mut)}
+.pc-foot .av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:9.5px;font-weight:800;flex:0 0 24px}
+.pc-foot .sp{flex:1}
+.pc-foot a{font-weight:700;color:var(--brand-d);display:inline-flex;align-items:center;gap:3px}
+html.dark .pc-foot a{color:var(--brand)}
+.pc-foot svg{width:12px;height:12px}
+/* ================= list ================= */
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:30px}
+.list .row{display:flex;align-items:center;gap:13px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px}
+.list .row:last-child{border-bottom:0}
+.list .ic{width:34px;height:34px;border-radius:11px;flex:0 0 34px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 11%,transparent);color:var(--brand-d)}
+html.dark .list .ic{background:color-mix(in srgb,var(--brand) 20%,transparent);color:var(--brand)}
+.list .ic svg{width:16px;height:16px}
+.list .who2{font-weight:700}
+.list .what{color:var(--mut);font-size:12.5px}
+.list .when{margin-inline-start:auto;color:var(--mut);font-size:11.5px;white-space:nowrap}
+/* ================= bars / reports ================= */
+.bars{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:30px}
+.bar-row{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:12.5px}
+.bar-row .nm{width:130px;font-weight:700;flex:0 0 130px}
+.bar{flex:1;height:9px;border-radius:20px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.bar-row .num{width:34px;text-align:end;color:var(--mut);font-weight:700;flex:0 0 34px}
+/* ================= empty + settings ================= */
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;color:var(--mut);font-size:13px;margin-bottom:30px}
+.empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:5px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:30px}
+.set-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row .k{font-weight:700;font-size:13px;min-width:110px}
+.set-row .h{color:var(--mut);font-size:12.5px;flex:1}
+.mini{padding:7px 12px;border-radius:10px;border:1px solid var(--line);font-size:12px;font-weight:700;background:var(--page)}
+.mini:hover{border-color:var(--brand);color:var(--brand-d)}
+.swatches{display:flex;gap:7px}
+.sw{width:30px;height:30px;border-radius:9px;border:2px solid transparent;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.sw.on{border-color:var(--ink)}
 .sw[data-theme="1"]{background:linear-gradient(135deg,#14B8A6,#FB7185)}
 .sw[data-theme="2"]{background:linear-gradient(135deg,#2563EB,#22D3EE)}
 .sw[data-theme="3"]{background:linear-gradient(135deg,#7C3AED,#EC4899)}
 .sw[data-theme="4"]{background:linear-gradient(135deg,#059669,#F59E0B)}
 .sw[data-theme="5"]{background:linear-gradient(135deg,#F97316,#EF4444)}
-.side-row{display:flex;gap:8px}
-.mode,.gh{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-  padding:9px 10px;border-radius:11px;font-size:12.5px;font-weight:700;
-  background:rgba(255,255,255,.08);color:var(--side-t);border:1px solid rgba(255,255,255,.12)
-}
-.mode:hover,.gh:hover{background:rgba(255,255,255,.16)}
-.mode svg,.gh svg{width:15px;height:15px}
-/* ===== main ===== */
-main{flex:1;min-width:0;padding:0 26px 40px}
-.top{
-  display:flex;align-items:center;gap:12px;padding:16px 0 6px;
-  position:sticky;top:0;background:linear-gradient(var(--bg) 70%,transparent);z-index:20
-}
-.crumbs{font-size:13px;color:var(--mut);font-weight:600}
-.crumbs b{color:var(--ink)}
-.burger{display:none;width:40px;height:40px;border-radius:11px;background:var(--card);border:1px solid var(--line);align-items:center;justify-content:center}
-.burger svg{width:20px;height:20px}
-.top .spacer{flex:1}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;
-  background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;
-  box-shadow:0 8px 18px color-mix(in srgb,var(--brand) 30%,transparent)
-}
-.btn:hover{background:var(--brand-d)}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.ghost:hover{border-color:var(--brand);color:var(--brand-d)}
-section{scroll-margin-top:70px}
-.hello{
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  background:linear-gradient(120deg,var(--brand),var(--brand-d) 70%);
-  color:#fff;border-radius:20px;padding:24px 26px;margin:8px 0 20px;
-  box-shadow:0 14px 34px color-mix(in srgb,var(--brand) 26%,transparent)
-}
-.hello h1{margin:0;font-size:23px;letter-spacing:-.2px}
-.hello p{margin:6px 0 0;font-size:14px;opacity:.92}
-.hello .spacer{flex:1}
-.hello .btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);box-shadow:none;backdrop-filter:blur(4px)}
-.hello .btn:hover{background:rgba(255,255,255,.26)}
-/* ===== kpis ===== */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--sh)}
-.kpi .t{font-size:12.5px;color:var(--mut);font-weight:600}
-.kpi .v{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
-.kpi .d{font-size:12px;margin-top:6px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
-.dot.warn{background:var(--warn)}
-h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
-h2 .muted{font-size:12px;font-weight:600;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
-/* ===== project cards ===== */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
-.pc{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;
-  position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s
-}
-.pc:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,61,62,.12)}
-.pc::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--brand),var(--accent))}
-.pc-h{display:flex;align-items:flex-start;gap:12px}
-.pc-ic{
-  width:44px;height:44px;border-radius:13px;flex:0 0 44px;display:grid;place-items:center;
-  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-d)
-}
-html.dark .pc-ic{background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--brand)}
-.pc-ic svg{width:22px;height:22px}
-.pc-t{flex:1;min-width:0}
-.pc-t b{display:block;font-size:16px}
-.pc-t span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
-.pill{
-  font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap;
-  background:color-mix(in srgb,var(--ok) 14%,transparent);color:#047857
-}
-html.dark .pill{color:#6EE7B7}
-.pill.client{background:color-mix(in srgb,var(--accent) 18%,transparent);color:#BE123C}
-html.dark .pill.client{color:#FDA4AF}
-.pc p{margin:0;font-size:13.5px;line-height:1.7;color:var(--mut)}
-.pc-meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:11px}
-.pc-meta b{color:var(--ink);font-weight:700}
-.pc-a{display:flex;gap:8px;flex-wrap:wrap}
-.pc-a .btn,.pc-a .btn.ghost{padding:8px 13px;font-size:12.5px;border-radius:10px;box-shadow:none}
-.pc-a .btn{background:var(--brand);color:#fff}
-.pc-a .btn:hover{background:var(--brand-d)}
-.sub-link{font-size:12px;color:var(--brand-d);font-weight:700;display:inline-flex;align-items:center;gap:5px}
-html.dark .sub-link{color:var(--brand)}
-.sub-link:hover{text-decoration:underline}
-/* ===== activity ===== */
-.acts{list-style:none;margin:0 0 28px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.acts li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px}
-.acts li:last-child{border-bottom:0}
-.acts .ic{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-d);display:grid;place-items:center;flex:0 0 34px}
-.acts .ic svg{width:17px;height:17px}
-.acts .who{font-weight:700}
-.acts .what{color:var(--mut)}
-.acts .when{margin-inline-start:auto;color:var(--mut);font-size:12px;white-space:nowrap}
-/* ===== empty / settings ===== */
-.empty{
-  background:var(--card);border:1px dashed var(--line);border-radius:var(--r);
-  padding:26px;text-align:center;color:var(--mut);font-size:13.5px;margin-bottom:26px
-}
-.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
-.set{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:26px}
-.set-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
-.set-row:last-child{border-bottom:0}
-.set-row .k{font-weight:700;font-size:13.5px;min-width:120px}
-.set-row .h{color:var(--mut);font-size:12.5px;flex:1}
-.mini{padding:7px 12px;border-radius:10px;border:1px solid var(--line);font-size:12.5px;font-weight:700;background:var(--bg)}
-.mini:hover{border-color:var(--brand);color:var(--brand-d)}
-.foot{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 0}
-/* ===== responsive ===== */
-.scrim{display:none;position:fixed;inset:0;background:rgba(4,20,24,.45);z-index:35}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:900px){
-  .side{position:fixed;top:0;right:0;height:100vh;transform:translateX(100%);transition:transform .25s ease;box-shadow:-12px 0 40px rgba(0,0,0,.3)}
-  .side.open{transform:translateX(0)}
-  .scrim.on{display:block}
-  .burger{display:flex}
-  main{padding:0 16px 34px}
-  .hello{padding:20px}
-  .hello h1{font-size:20px}
+.foot{text-align:center;color:var(--mut);font-size:11.5px;padding:4px 0 0}
+/* ================= responsive ================= */
+@media(max-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .wrap{margin-inline-start:0;margin-inline-end:0;padding:12px 14px 34px}
+  .rail{
+    top:auto;bottom:12px;right:12px;left:12px;width:auto;height:62px;flex-direction:row;
+    border-radius:31px;padding:0 10px;gap:2px;justify-content:space-between
+  }
+  .rail .add{margin:0;width:36px;height:36px;flex:0 0 36px}
+  .rail .grow,.rail .sep,.rail .dots{display:none}
+  .rail a{width:38px;height:38px}
+  .top{padding:8px 10px;gap:8px}
+  .search{min-width:0;flex:1}
+  .search .kbd{display:none}
+  .head h1{font-size:27px}
+  .who b,.who span{display:none}
+  .who{padding:4px}
+  body{padding-bottom:78px}
 }
 @media(max-width:640px){
   .kpis{grid-template-columns:1fr 1fr;gap:10px}
-  .kpi .v{font-size:21px}
+  .kpi .v{font-size:23px}
   .grid{grid-template-columns:1fr}
-  .top .btn{display:none}
-  .acts li{flex-wrap:wrap;gap:8px}
-  .acts .when{margin-inline-start:0;width:100%}
+  .crumb .slash{display:none}
+  .crumb{padding:4px 10px}
+  .head h1{font-size:24px}
+  .list .row{flex-wrap:wrap;gap:8px}
+  .list .when{margin-inline-start:0;width:100%}
+  .bar-row .nm{width:96px;flex:0 0 96px}
+  .top .sp{display:none}
+  .search{order:10;flex:1 1 100%}
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side" id="side">
-    <div class="brand">
-      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 19v-7M12 19V5M19 19v-4"/></svg></div>
-      <div><b>إسلام جاد</b><span>لوحة التحكم</span></div>
+<nav class="rail" id="rail">
+  <a class="add" href="https://github.com/eslam537?tab=repositories" target="_blank" rel="noopener" title="ريبو جديد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
+  <a href="#overview" class="on" data-nav="نظرة عامة" title="نظرة عامة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
+  <a href="#projects" data-nav="المشاريع" title="المشاريع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></a>
+  <a href="#reports" data-nav="التقارير" title="التقارير"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19V11M10 19V5M16 19v-6M22 19H2"/></svg></a>
+  <a href="#tasks" data-nav="المهام" title="المهام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg></a>
+  <span class="sep"></span>
+  <a href="#activity" data-nav="آخر التحديثات" title="آخر التحديثات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 006 8c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="bd"></span></a>
+  <a href="#settings" data-nav="الإعدادات" title="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.7 1.7 0 008 19.4a1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H2a2 2 0 110-4h.1A1.7 1.7 0 004.6 8a1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V2a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H22a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></a>
+  <span class="grow"></span>
+  <span class="dots"><i></i><i></i><i></i></span>
+  <span class="av">إ</span>
+</nav>
+
+<div class="wrap">
+  <div class="top">
+    <div class="crumb"><span class="brand">إسلام جاد</span><span class="slash">/</span><span class="tab" id="crumbTab">نظرة عامة</span></div>
+    <span class="chip"><i></i><span id="chipTxt">متصل</span> <span id="clock">--:--</span></span>
+    <div class="sp"></div>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="دوّر على مشروع…" aria-label="بحث"><span class="kbd">⌘K</span></label>
+    <button class="iconbtn" id="bell" title="التنبيهات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 006 8c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="bd"></span></button>
+    <div class="who"><span class="av">إ</span><div><b>إسلام جاد</b><span>صاحب المشاريع</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+  </div>
+
+  <section id="overview">
+    <div class="head"><h1>مشاريعك <em>في نظرة واحدة</em></h1><p>كل مشروع ولينكه وحالته، والأرقام بتتحدّث من GitHub لوحدها.</p></div>
+    <div class="kpis">
+      <div class="kpi"><div class="h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>المشاريع</div><div class="v">3</div><div class="s">كلهم على GitHub</div></div>
+      <div class="kpi"><div class="h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>مواقع شغالة</div><div class="v">3</div><div class="s">GitHub Pages</div></div>
+      <div class="kpi"><div class="h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9"/></svg></span>نسخ عملاء</div><div class="v">1</div><div class="s">زلاشيش</div></div>
+      <div class="kpi"><div class="h"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M6 20v-6M18 20V4"/></svg></span>تحديثات آخر ٩٠ يوم</div><div class="v" id="kpiCommits">—</div><div class="s" id="kpiCommitsSub">بيتحسب من GitHub</div></div>
     </div>
-    <nav class="nav" id="nav">
-      <a href="#overview" class="on" data-name="نظرة عامة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>نظرة عامة</a>
-      <a href="#projects" data-name="المشاريع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>المشاريع</a>
-      <a href="#activity" data-name="آخر التحديثات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>آخر التحديثات</a>
-      <a href="#tasks" data-name="المهام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>المهام</a>
-      <a href="#reports" data-name="التقارير"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>التقارير</a>
-      <a href="#settings" data-name="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>الإعدادات</a>
-    </nav>
-    <div class="side-foot">
-      <div class="pal">
-        <span class="pal-t">اللون</span>
-        <div class="swatches" id="swatches">
-          <button class="sw on" data-theme="1" title="تركواز وكورال">1</button>
-          <button class="sw" data-theme="2" title="أزرق وسماوي">2</button>
-          <button class="sw" data-theme="3" title="بنفسجي ووردي">3</button>
-          <button class="sw" data-theme="4" title="أخضر وعنبري">4</button>
-          <button class="sw" data-theme="5" title="برتقالي وأحمر">5</button>
+  </section>
+
+  <section id="projects">
+    <div class="sect-h"><h2>المشاريع</h2><span class="n">3</span><span class="sp"></span><a class="lnk" href="https://github.com/eslam537?tab=repositories" target="_blank" rel="noopener">كل الريبوهات ←</a></div>
+    <div class="grid" id="grid">
+      <article class="pc" data-repo="restaurant-Pos" data-key="كاشير مطاعم Restaurant POS">
+        <div class="pc-h">
+          <span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <span class="t"><b>Restaurant POS</b><span>eslam537/restaurant-Pos</span></span>
+          <span class="pill">شغال</span>
         </div>
-      </div>
-      <div class="side-row">
-        <button class="mode" id="modeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><span id="modeTxt">غامق</span></button>
-        <a class="gh" href="https://github.com/eslam537" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.9 10.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0023.5 12A11.5 11.5 0 0012 .5z"/></svg>GitHub</a>
-      </div>
-    </div>
-  </aside>
-  <div class="scrim" id="scrim"></div>
-  <main>
-    <div class="top">
-      <button class="burger" id="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumbs">لوحة التحكم / <b id="crumb">نظرة عامة</b></div>
-      <div class="spacer"></div>
-      <a class="btn" href="https://github.com/eslam537?tab=repositories" target="_blank" rel="noopener">ريبوهات GitHub</a>
-    </div>
-
-    <section id="overview">
-      <div class="hello">
-        <div>
-          <h1 id="greet">مساء الخير يا إسلام</h1>
-          <p>كل مشاريعك في صفحة واحدة، وكل لينك بيوصل للموقع الشغال.</p>
+        <div class="pc-mid">
+          <div class="donut" data-pct="0"><svg width="94" height="94" viewBox="0 0 94 94"><circle cx="47" cy="47" r="40" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="ring" cx="47" cy="47" r="40" fill="none" stroke="var(--brand)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg><span class="val"><span class="pv">—</span><small>نشاط</small></span></div>
+          <div class="pc-stats">
+            <div><span>آخر تحديث</span><b class="when">4 ديسمبر 2026</b></div>
+            <div><span>اللغة</span><b>عربي / English</b></div>
+            <div><span>العميل</span><b>زلاشيش</b></div>
+          </div>
         </div>
-        <div class="spacer"></div>
-        <a class="btn" href="https://github.com/eslam537?tab=repositories" target="_blank" rel="noopener">كل المشاريع</a>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><div class="t">المشاريع</div><div class="v">3</div><div class="d"><span class="dot"></span>كلهم على GitHub</div></div>
-        <div class="kpi"><div class="t">مواقع شغالة</div><div class="v">3</div><div class="d"><span class="dot"></span>GitHub Pages</div></div>
-        <div class="kpi"><div class="t">نسخ عملاء</div><div class="v">1</div><div class="d"><span class="dot"></span>زلاشيش</div></div>
-        <div class="kpi"><div class="t">آخر تحديث</div><div class="v" id="kpiLast" style="font-size:19px">11 ديسمبر 2026</div><div class="d"><span class="dot warn"></span>من GitHub</div></div>
-      </div>
-    </section>
+        <div class="pc-foot"><span class="av">إ</span><span>إسلام جاد</span><span class="sp"></span><a href="https://eslam537.github.io/restaurant-Pos/" target="_blank" rel="noopener">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </article>
 
-    <section id="projects">
-      <h2>المشاريع <span class="muted">3</span></h2>
-      <div class="grid">
-        <article class="pc" data-repo="restaurant-Pos">
-          <div class="pc-h">
-            <div class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
-            <div class="pc-t"><b>Restaurant POS</b><span>restaurant-Pos</span></div>
-            <span class="pill">شغال</span>
+      <article class="pc" data-repo="Biscoota" data-key="عطور بسكوته Biscoota">
+        <div class="pc-h">
+          <span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 3h4v3h-4z"/><path d="M9 6h6l1.5 4.5a6 6 0 01-4.5 9.5 6 6 0 01-4.5-9.5L9 6z"/><path d="M8 14h8"/></svg></span>
+          <span class="t"><b>بسكوته</b><span>eslam537/Biscoota</span></span>
+          <span class="pill">شغال</span>
+        </div>
+        <div class="pc-mid">
+          <div class="donut" data-pct="0"><svg width="94" height="94" viewBox="0 0 94 94"><circle cx="47" cy="47" r="40" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="ring" cx="47" cy="47" r="40" fill="none" stroke="var(--brand)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg><span class="val"><span class="pv">—</span><small>نشاط</small></span></div>
+          <div class="pc-stats">
+            <div><span>آخر تحديث</span><b class="when">9 ديسمبر 2026</b></div>
+            <div><span>الأوردر</span><b>واتساب</b></div>
+            <div><span>العطور</span><b>7</b></div>
           </div>
-          <p>نظام كاشير للمطاعم: أوردرات وصالة وتوصيل، مخزون، ورديات، تقارير أرباح، وطباعة فاتورة وتذكرة مطبخ.</p>
-          <div class="pc-meta"><span>آخر تحديث <b class="when">4 ديسمبر 2026</b></span><span>اللغة <b>عربي / English</b></span></div>
-          <div class="pc-a">
-            <a class="btn" href="https://eslam537.github.io/restaurant-Pos/" target="_blank" rel="noopener">افتح الموقع</a>
-            <a class="btn ghost" href="https://github.com/eslam537/restaurant-Pos" target="_blank" rel="noopener">الكود</a>
+        </div>
+        <div class="pc-foot"><span class="av">إ</span><span>إسلام جاد</span><span class="sp"></span><a href="https://eslam537.github.io/Biscoota/" target="_blank" rel="noopener">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </article>
+
+      <article class="pc" data-repo="dashboard" data-key="لوحة التحكم dashboard">
+        <div class="pc-h">
+          <span class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M3 9h18"/></svg></span>
+          <span class="t"><b>لوحة التحكم</b><span>eslam537/dashboard</span></span>
+          <span class="pill">شغال</span>
+        </div>
+        <div class="pc-mid">
+          <div class="donut" data-pct="0"><svg width="94" height="94" viewBox="0 0 94 94"><circle cx="47" cy="47" r="40" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="ring" cx="47" cy="47" r="40" fill="none" stroke="var(--brand)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33"/></svg><span class="val"><span class="pv">—</span><small>نشاط</small></span></div>
+          <div class="pc-stats">
+            <div><span>آخر تحديث</span><b class="when">11 ديسمبر 2026</b></div>
+            <div><span>الملف</span><b>index.html</b></div>
+            <div><span>الألوان</span><b>5</b></div>
           </div>
-          <a class="sub-link" href="https://eslam537.github.io/restaurant-Pos/Zalasheesh/" target="_blank" rel="noopener">نسخة العميل: زلاشيش ←</a>
-        </article>
+        </div>
+        <div class="pc-foot"><span class="av">إ</span><span>إسلام جاد</span><span class="sp"></span><a href="https://eslam537.github.io/dashboard/" target="_blank" rel="noopener">افتح الموقع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+      </article>
+    </div>
+  </section>
 
-        <article class="pc" data-repo="Biscoota">
-          <div class="pc-h">
-            <div class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4v3h-4z"/><path d="M9 6h6l1.5 4.5a6 6 0 01-4.5 9.5 6 6 0 01-4.5-9.5L9 6z"/><path d="M8 14h8"/></svg></div>
-            <div class="pc-t"><b>بسكوته</b><span>Biscoota</span></div>
-            <span class="pill">شغال</span>
-          </div>
-          <p>موقع عطور: البرفانات معروضة بالسعر والحجم والنوتات، والعميل يختار ويبعت الطلب على واتساب.</p>
-          <div class="pc-meta"><span>آخر تحديث <b class="when">9 ديسمبر 2026</b></span><span>الأوردر <b>واتساب</b></span></div>
-          <div class="pc-a">
-            <a class="btn" href="https://eslam537.github.io/Biscoota/" target="_blank" rel="noopener">افتح الموقع</a>
-            <a class="btn ghost" href="https://github.com/eslam537/Biscoota" target="_blank" rel="noopener">الكود</a>
-          </div>
-        </article>
+  <section id="reports">
+    <div class="sect-h"><h2>التقارير</h2><span class="n">آخر ٩٠ يوم</span></div>
+    <div class="bars" id="bars">
+      <div class="bar-row" data-repo="restaurant-Pos"><span class="nm">Restaurant POS</span><span class="bar"><i style="width:0%"></i></span><span class="num">—</span></div>
+      <div class="bar-row" data-repo="Biscoota"><span class="nm">بسكوته</span><span class="bar"><i style="width:0%"></i></span><span class="num">—</span></div>
+      <div class="bar-row" data-repo="dashboard"><span class="nm">لوحة التحكم</span><span class="bar"><i style="width:0%"></i></span><span class="num">—</span></div>
+      <div class="foot" style="text-align:start;padding-top:8px" id="barsNote">عدد التحديثات (commits) لكل مشروع.</div>
+    </div>
+  </section>
 
-        <article class="pc" data-repo="dashboard">
-          <div class="pc-h">
-            <div class="pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M3 9h18"/></svg></div>
-            <div class="pc-t"><b>لوحة التحكم</b><span>dashboard</span></div>
-            <span class="pill">شغال</span>
-          </div>
-          <p>الصفحة اللي إنت فيها دلوقتي: كل مشاريعك ولينكاتها في مكان واحد، بألوان تختارها بنفسك.</p>
-          <div class="pc-meta"><span>آخر تحديث <b class="when">11 ديسمبر 2026</b></span><span>الملف <b>index.html</b></span></div>
-          <div class="pc-a">
-            <a class="btn" href="https://eslam537.github.io/dashboard/" target="_blank" rel="noopener">افتح الموقع</a>
-            <a class="btn ghost" href="https://github.com/eslam537/dashboard" target="_blank" rel="noopener">الكود</a>
-          </div>
-        </article>
-      </div>
-    </section>
+  <section id="activity">
+    <div class="sect-h"><h2>آخر التحديثات</h2></div>
+    <div class="list" id="acts">
+      <div class="row" data-repo="dashboard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="who2">لوحة التحكم</span><span class="what">— عرض المشاريع بدل الأرقام التجريبية</span><span class="when">11 ديسمبر</span></div>
+      <div class="row" data-repo="Biscoota"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="who2">بسكوته</span><span class="what">— تحديث صفحة العطور</span><span class="when">9 ديسمبر</span></div>
+      <div class="row" data-repo="restaurant-Pos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="who2">Restaurant POS</span><span class="what">— بيع بالكيلو وتقفيل الوردية</span><span class="when">4 ديسمبر</span></div>
+    </div>
+  </section>
 
-    <section id="activity">
-      <h2>آخر التحديثات</h2>
-      <ul class="acts" id="acts">
-        <li data-repo="dashboard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="who">لوحة التحكم</span><span class="what">— عرض المشاريع بدل الأرقام التجريبية</span><span class="when">11 ديسمبر</span></li>
-        <li data-repo="Biscoota"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="who">بسكوته</span><span class="what">— تحديث صفحة العطور</span><span class="when">9 ديسمبر</span></li>
-        <li data-repo="restaurant-Pos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="who">Restaurant POS</span><span class="what">— بيع بالكيلو وتقفيل الوردية</span><span class="when">4 ديسمبر</span></li>
-      </ul>
-    </section>
+  <section id="tasks">
+    <div class="sect-h"><h2>المهام</h2></div>
+    <div class="empty"><b>القسم ده لسه مش مبني</b>قولّي تحب يبقى فيه إيه (مهام يومية؟ حاجات شغالة على كل مشروع؟) وأبنيه.</div>
+  </section>
 
-    <section id="tasks">
-      <h2>المهام</h2>
-      <div class="empty"><b>القسم ده لسه مش مبني</b>قولّي تحب يبقى فيه إيه (مهام يومية؟ حاجات شغالة على كل مشروع؟) وأبنيه.</div>
-    </section>
-
-    <section id="reports">
-      <h2>التقارير</h2>
-      <div class="empty"><b>القسم ده لسه مش مبني</b>ممكن نحط هنا مبيعات الكاشير أو زوار المواقع لو حبيت.</div>
-    </section>
-
-    <section id="settings">
-      <h2>الإعدادات</h2>
-      <div class="set">
-        <div class="set-row"><span class="k">اللون</span><span class="h">اللون الحالي <b id="curTheme">1 — تركواز وكورال</b>. غيّره من المربعات اللي تحت في القايمة، وبيتسجل على الجهاز.</span><button class="mini" id="resetTheme">رجّع اللون ١</button></div>
-        <div class="set-row"><span class="k">الوضع</span><span class="h">فاتح أو غامق، وبيتسجل برضه.</span><button class="mini" id="resetMode">رجّع الفاتح</button></div>
-        <div class="set-row"><span class="k">الأرقام</span><span class="h">"آخر تحديث" بيتجاب من GitHub كل ما تفتح الصفحة، ولو النت قطع بيظهر التاريخ المحفوظ.</span></div>
-      </div>
-    </section>
-    <div class="foot">إسلام جاد · <span id="year">2026</span></div>
-  </main>
+  <section id="settings">
+    <div class="sect-h"><h2>الإعدادات</h2></div>
+    <div class="set">
+      <div class="set-row"><span class="k">اللون</span><span class="h">اللون الحالي <b id="curTheme">1 — تركواز وكورال</b>. بيتسجل على جهازك.</span><span class="swatches" id="swatches"><button class="sw on" data-theme="1">1</button><button class="sw" data-theme="2">2</button><button class="sw" data-theme="3">3</button><button class="sw" data-theme="4">4</button><button class="sw" data-theme="5">5</button></span><button class="mini" id="resetTheme">رجّع ١</button></div>
+      <div class="set-row"><span class="k">الوضع</span><span class="h">فاتح أو غامق، وبيتسجل برضه.</span><button class="mini" id="modeBtn">غامق</button></div>
+      <div class="set-row"><span class="k">الأرقام</span><span class="h">"آخر تحديث" وعدد التحديثات بيتجابوا من GitHub كل ما تفتح الصفحة.</span></div>
+    </div>
+  </section>
+  <div class="foot">إسلام جاد · <span id="year">2026</span></div>
 </div>
 <noscript><div style="padding:20px;text-align:center">فعّل الجافاسكربت عشان الصفحة تشتغل كاملة.</div></noscript>
 <script>
 (function(){
   "use strict";
-  var html = document.documentElement;
-  var LS_T = 'dash-theme', LS_M = 'dash-mode';
-  var THEMES = {1:'1 — تركواز وكورال',2:'2 — أزرق وسماوي',3:'3 — بنفسجي ووردي',4:'4 — أخضر وعنبري',5:'5 — برتقالي وأحمر'};
+  var html=document.documentElement;
+  var THEMES={1:'1 — تركواز وكورال',2:'2 — أزرق وسماوي',3:'3 — بنفسجي ووردي',4:'4 — أخضر وعنبري',5:'5 — برتقالي وأحمر'};
 
   /* ---------- theme ---------- */
-  function setTheme(n, save){
-    n = String(n);
-    if(!THEMES[n]) n = '1';
-    html.setAttribute('data-theme', n);
-    var all = document.querySelectorAll('.sw');
-    for(var i=0;i<all.length;i++){ all[i].classList.toggle('on', all[i].getAttribute('data-theme')===n); }
-    var cur = document.getElementById('curTheme');
-    if(cur) cur.textContent = THEMES[n];
-    if(save) try{ localStorage.setItem(LS_T, n); }catch(e){}
+  function setTheme(n,save){
+    n=String(n); if(!THEMES[n]) n='1';
+    html.setAttribute('data-theme',n);
+    [].forEach.call(document.querySelectorAll('.sw'),function(b){ b.classList.toggle('on',b.getAttribute('data-theme')===n); });
+    var c=document.getElementById('curTheme'); if(c) c.textContent=THEMES[n];
+    if(save){ try{ localStorage.setItem('dash-theme',n); }catch(e){} }
   }
-  document.getElementById('swatches').addEventListener('click', function(e){
-    var b = e.target.closest('.sw'); if(!b) return;
-    setTheme(b.getAttribute('data-theme'), true);
+  function setMode(dark,save){
+    html.classList.toggle('dark',dark);
+    var b=document.getElementById('modeBtn'); if(b) b.textContent=dark?'فاتح':'غامق';
+    if(save){ try{ localStorage.setItem('dash-mode',dark?'dark':'light'); }catch(e){} }
+  }
+  document.getElementById('swatches').addEventListener('click',function(e){
+    var b=e.target.closest('.sw'); if(b) setTheme(b.getAttribute('data-theme'),true);
   });
-  document.getElementById('resetTheme').addEventListener('click', function(){ setTheme('1', true); });
+  document.getElementById('resetTheme').addEventListener('click',function(){ setTheme('1',true); });
+  document.getElementById('modeBtn').addEventListener('click',function(){ setMode(!html.classList.contains('dark'),true); });
 
-  /* ---------- dark / light ---------- */
-  function setMode(dark, save){
-    html.classList.toggle('dark', dark);
-    var t = document.getElementById('modeTxt');
-    if(t) t.textContent = dark ? 'فاتح' : 'غامق';
-    if(save) try{ localStorage.setItem(LS_M, dark ? 'dark' : 'light'); }catch(e){}
+  var t='1',m='light';
+  try{ t=localStorage.getItem('dash-theme')||'1'; m=localStorage.getItem('dash-mode')||'light'; }catch(e){}
+  setTheme(t,false); setMode(m==='dark',false);
+
+  /* ---------- clock ---------- */
+  function tick(){
+    var d=new Date(), hh=('0'+d.getHours()).slice(-2), mm=('0'+d.getMinutes()).slice(-2);
+    var el=document.getElementById('clock'); if(el) el.textContent=hh+':'+mm;
   }
-  document.getElementById('modeBtn').addEventListener('click', function(){ setMode(!html.classList.contains('dark'), true); });
-  document.getElementById('resetMode').addEventListener('click', function(){ setMode(false, true); });
+  tick(); setInterval(tick,30000);
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
 
-  /* ---------- saved choices ---------- */
-  var savedT = '1', savedM = 'light';
-  try{ savedT = localStorage.getItem(LS_T) || '1'; savedM = localStorage.getItem(LS_M) || 'light'; }catch(e){}
-  setTheme(savedT, false);
-  setMode(savedM === 'dark', false);
-
-  /* ---------- greeting ---------- */
-  var h = new Date().getHours();
-  var g = h < 12 ? 'صباح الخير يا إسلام' : (h < 17 ? 'مساء الخير يا إسلام' : 'مساء الخير يا إسلام');
-  var ge = document.getElementById('greet'); if(ge) ge.textContent = g;
-  var y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
-
-  /* ---------- drawer (phones) ---------- */
-  var side = document.getElementById('side'), scrim = document.getElementById('scrim');
-  function drawer(open){ side.classList.toggle('open', open); scrim.classList.toggle('on', open); }
-  document.getElementById('burger').addEventListener('click', function(){ drawer(!side.classList.contains('open')); });
-  scrim.addEventListener('click', function(){ drawer(false); });
-
-  /* ---------- nav: active section + crumb ---------- */
-  var links = [].slice.call(document.querySelectorAll('#nav a'));
-  var crumb = document.getElementById('crumb');
+  /* ---------- nav ---------- */
+  var links=[].slice.call(document.querySelectorAll('.rail a[data-nav]'));
+  var crumbTab=document.getElementById('crumbTab');
   function activate(id){
     links.forEach(function(a){
-      var on = a.getAttribute('href') === '#' + id;
-      a.classList.toggle('on', on);
-      if(on && crumb) crumb.textContent = a.getAttribute('data-name');
+      var on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('on',on);
+      if(on&&crumbTab) crumbTab.textContent=a.getAttribute('data-nav');
     });
   }
-  links.forEach(function(a){ a.addEventListener('click', function(){ drawer(false); activate(a.getAttribute('href').slice(1)); }); });
-  var secs = [].slice.call(document.querySelectorAll('main section[id]'));
+  links.forEach(function(a){ a.addEventListener('click',function(){ activate(a.getAttribute('href').slice(1)); }); });
+  var secs=[].slice.call(document.querySelectorAll('section[id]'));
   function onScroll(){
-    var pos = window.scrollY + 120, cur = secs[0] ? secs[0].id : '';
-    secs.forEach(function(s){ if(s.offsetTop <= pos) cur = s.id; });
+    var pos=window.scrollY+140,cur=secs[0]?secs[0].id:'';
+    secs.forEach(function(s){ if(s.offsetTop<=pos) cur=s.id; });
     activate(cur);
   }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  document.getElementById('bell').addEventListener('click',function(){
+    document.getElementById('activity').scrollIntoView({behavior:'smooth'});
+  });
 
-  /* ---------- live dates from GitHub ---------- */
-  var REPOS = ['restaurant-Pos','Biscoota','dashboard'];
-  var full = new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long', year:'numeric', numberingSystem:'latn'});
-  var short = new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long', numberingSystem:'latn'});
-  function stamp(iso){ try{ return new Date(iso); }catch(e){ return null; } }
-
-  function paint(map){
-    var newest = null;
-    REPOS.forEach(function(name){
-      var d = map[name.toLowerCase()]; if(!d) return;
-      var t = stamp(d);
-      if(!t || isNaN(t)) return;
-      document.querySelectorAll('.pc[data-repo="'+name+'"] .pc-meta .when').forEach(function(el){ el.textContent = full.format(t); });
-      document.querySelectorAll('.acts li[data-repo="'+name+'"] .when').forEach(function(el){ el.textContent = short.format(t); });
-      if(!newest || t > newest) newest = t;
+  /* ---------- search ---------- */
+  var q=document.getElementById('q');
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase();
+    [].forEach.call(document.querySelectorAll('.pc'),function(c){
+      var hay=(c.getAttribute('data-key')||'')+' '+(c.textContent||'');
+      c.style.display=(!v||hay.toLowerCase().indexOf(v)>-1)?'':'none';
     });
-    if(newest){
-      var k = document.getElementById('kpiLast');
-      if(k) k.textContent = full.format(newest);
-    }
+    [].forEach.call(document.querySelectorAll('#acts .row'),function(r){
+      var hay=(r.textContent||'').toLowerCase();
+      r.style.display=(!v||hay.indexOf(v)>-1)?'':'none';
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); q.focus(); }
+  });
+
+  /* ---------- live numbers from GitHub ---------- */
+  var REPOS=['restaurant-Pos','Biscoota','dashboard'];
+  var full=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric',numberingSystem:'latn'});
+  var short=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',numberingSystem:'latn'});
+  var H={'Accept':'application/vnd.github+json'};
+  function since(days){ var d=new Date(); d.setDate(d.getDate()-days); return d.toISOString(); }
+
+  function ring(el,pct){
+    var r=el.querySelector('.ring'), pv=el.querySelector('.pv');
+    var c=251.33, off=c-(Math.max(0,Math.min(100,pct))/100*c);
+    if(r) r.setAttribute('stroke-dashoffset',off);
+    if(pv) pv.textContent=Math.round(pct)+'%';
   }
 
-  fetch('https://api.github.com/users/eslam537/repos?per_page=100&sort=updated', {headers:{'Accept':'application/vnd.github+json'}})
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(list){
-      if(!list || !list.length) return;
-      var map = {};
-      list.forEach(function(r){ map[String(r.name).toLowerCase()] = r.updated_at; });
-      paint(map);
-    })
-    .catch(function(){ /* offline: keep the dates written in the page */ });
+  Promise.all(REPOS.map(function(name){
+    return fetch('https://api.github.com/repos/eslam537/'+name+'/commits?since='+encodeURIComponent(since(90))+'&per_page=100',{headers:H})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(list){ return {name:name,commits:Array.isArray(list)?list.length:0,
+        last:(Array.isArray(list)&&list[0]&&list[0].commit)?list[0].commit.author.date:null}; })
+      .catch(function(){ return {name:name,commits:0,last:null}; });
+  })).then(function(res){
+    var total=0,max=1;
+    res.forEach(function(r){ total+=r.commits; if(r.commits>max) max=r.commits; });
+    if(!res.some(function(r){ return r.commits>0; })) return;   /* offline / no data: keep the static page */
+    res.forEach(function(r){
+      var card=document.querySelector('.pc[data-repo="'+r.name+'"]');
+      if(card){
+        var d=card.querySelector('.donut');
+        if(d) ring(d,Math.round(r.commits/max*100));
+        if(r.last){ var w=card.querySelector('.when'); if(w) w.textContent=full.format(new Date(r.last)); }
+      }
+      var row=document.querySelector('.bar-row[data-repo="'+r.name+'"]');
+      if(row){
+        row.querySelector('.bar i').style.width=Math.round(r.commits/max*100)+'%';
+        row.querySelector('.num').textContent=r.commits;
+      }
+      var act=document.querySelector('#acts .row[data-repo="'+r.name+'"] .when');
+      if(act&&r.last) act.textContent=short.format(new Date(r.last));
+    });
+    var kv=document.getElementById('kpiCommits'); if(kv) kv.textContent=total;
+    var ks=document.getElementById('kpiCommitsSub');
+    if(ks) ks.textContent='من '+REPOS.length+' مشاريع على GitHub';
+    var note=document.getElementById('barsNote');
+    if(note) note.textContent='عدد التحديثات (commits) لكل مشروع في آخر ٩٠ يوم — المجموع '+total+'.';
+    var newest=null;
+    res.forEach(function(r){ if(r.last){ var d=new Date(r.last); if(!newest||d>newest) newest=d; } });
+    if(newest){
+      var a=document.querySelector('#acts .row .when'); /* newest first */
+      var first=document.querySelector('#acts .row');
+      if(first&&first.querySelector('.when')) first.querySelector('.when').textContent=short.format(newest);
+    }
+  }).catch(function(){ /* keep static values */ });
 })();
 </script>
 </body>
